@@ -17,7 +17,7 @@ CREATE TABLE iem_schema_manager_version (
     version int,  -- noqa
     updated timestamptz
 );
-INSERT INTO iem_schema_manager_version VALUES (37, now());
+INSERT INTO iem_schema_manager_version VALUES (38, now());
 
 -- Storage of WPC national high low
 CREATE TABLE wpc_national_high_low (
@@ -564,6 +564,36 @@ CREATE TABLE summary (
 ALTER TABLE summary OWNER TO mesonet;
 GRANT ALL ON summary TO ldm;
 GRANT SELECT ON summary TO nobody;
+
+-- contrain summary variables to null or physical bounds
+-- NOTE: These should generally match the gating in pyIEM observation
+ALTER TABLE summary 
+ADD CONSTRAINT max_tmpf_check CHECK (max_tmpf IS NULL OR (max_tmpf >= -100 AND max_tmpf <= 150)),
+ADD CONSTRAINT min_tmpf_check CHECK (min_tmpf IS NULL OR (min_tmpf >= -100 AND min_tmpf <= 150)),
+ADD CONSTRAINT max_water_tmpf_check CHECK (max_water_tmpf IS NULL OR (max_water_tmpf >= -100 AND max_water_tmpf <= 212)),
+ADD CONSTRAINT min_water_tmpf_check CHECK (min_water_tmpf IS NULL OR (min_water_tmpf >= -100 AND min_water_tmpf <= 212)),
+ADD CONSTRAINT max_sknt_check CHECK (max_sknt IS NULL OR (max_sknt >= 0 AND max_sknt <= 250)),
+ADD CONSTRAINT max_gust_check CHECK (max_gust IS NULL OR (max_gust >= 0 AND max_gust <= 250)),
+ADD CONSTRAINT max_dwpf_check CHECK (max_dwpf IS NULL OR (max_dwpf >= -100 AND max_dwpf <= 150)),
+ADD CONSTRAINT min_dwpf_check CHECK (min_dwpf IS NULL OR (min_dwpf >= -100 AND min_dwpf <= 150)),
+ADD CONSTRAINT pday_check CHECK (pday IS NULL OR (pday >= 0 AND pday <= 50)),
+ADD CONSTRAINT pmonth_check CHECK (pmonth IS NULL OR (pmonth >= 0 AND pmonth <= 500)),
+ADD CONSTRAINT snow_check CHECK (snow IS NULL OR (snow >= 0 AND snow <= 200)),
+ADD CONSTRAINT snowd_check CHECK (snowd IS NULL OR (snowd >= 0 AND snowd <= 2000)),
+ADD CONSTRAINT snoww_check CHECK (snoww IS NULL OR (snoww >= 0 AND snoww <= 500)),
+ADD CONSTRAINT max_drct_check CHECK (max_drct IS NULL OR (max_drct >= 0 AND max_drct <= 360)),
+ADD CONSTRAINT max_srad_check CHECK (max_srad IS NULL OR (max_srad >= 0 AND max_srad <= 2000)),
+ADD CONSTRAINT coop_tmpf_check CHECK (coop_tmpf IS NULL OR (coop_tmpf >= -100 AND coop_tmpf <= 150)),
+ADD CONSTRAINT et_inch_check CHECK (et_inch IS NULL OR (et_inch >= 0 AND et_inch <= 10)),
+ADD CONSTRAINT srad_mj_check CHECK (srad_mj IS NULL OR (srad_mj >= 0 AND srad_mj <= 60)),
+ADD CONSTRAINT avg_sknt_check CHECK (avg_sknt IS NULL OR (avg_sknt >= 0 AND avg_sknt <= 200)),
+ADD CONSTRAINT vector_avg_drct_check CHECK (vector_avg_drct IS NULL OR (vector_avg_drct >= 0 AND vector_avg_drct <= 360)),
+ADD CONSTRAINT avg_rh_check CHECK (avg_rh IS NULL OR (avg_rh >= 0 AND avg_rh <= 101)),
+ADD CONSTRAINT min_rh_check CHECK (min_rh IS NULL OR (min_rh >= 0 AND min_rh <= 101)),
+ADD CONSTRAINT max_rh_check CHECK (max_rh IS NULL OR (max_rh >= 0 AND max_rh <= 101)),
+ADD CONSTRAINT max_feel_check CHECK (max_feel IS NULL OR (max_feel >= -150 AND max_feel <= 200)),
+ADD CONSTRAINT avg_feel_check CHECK (avg_feel IS NULL OR (avg_feel >= -150 AND avg_feel <= 200)),
+ADD CONSTRAINT min_feel_check CHECK (min_feel IS NULL OR (min_feel >= -150 AND min_feel <= 200));
 
 DO
 $do$
