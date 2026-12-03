@@ -21,6 +21,7 @@ NETWORKS = [
     "TALLTOWERS",
     "RAOB",
     "NWSCLI",
+    "NWSCF6",
     "NEXRAD",
     "NCEI91",
 ]
