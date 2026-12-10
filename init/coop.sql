@@ -17,7 +17,7 @@ CREATE TABLE iem_schema_manager_version (
     version int,
     updated timestamptz
 );
-INSERT INTO iem_schema_manager_version VALUES (24, now());
+INSERT INTO iem_schema_manager_version VALUES (25, now());
 
 CREATE TABLE ncei_climdiv (
     station char(6),
@@ -942,6 +942,13 @@ INSERT INTO climoweek (sday, climoweek) VALUES
 -- Storage of Nino Data
 CREATE TABLE elnino (
     monthdate date UNIQUE,
+    nino12 real,
+    anom_12 real,
+    nino3 real,
+    anom_3 real,
+    nino4 real,
+    anom_4 real,
+    nino34 real,
     anom_34 real,
     soi_3m real
 );
