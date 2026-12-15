@@ -17,7 +17,7 @@ CREATE TABLE iem_schema_manager_version (
     version int,
     updated timestamptz
 );
-INSERT INTO iem_schema_manager_version VALUES (35, now());
+INSERT INTO iem_schema_manager_version VALUES (36, now());
 
 --- ==== TABLES TO investigate deleting
 --- counties
@@ -330,7 +330,8 @@ CREATE TABLE webcams (
     scrape_url varchar,
     is_vapix boolean,
     fullres varchar(9) DEFAULT '640x480' NOT NULL,
-    fqdn varchar
+    fqdn varchar,
+    protocol text DEFAULT 'http' NOT NULL
 );
 SELECT addgeometrycolumn('webcams', 'geom', 4326, 'POINT', 2);
 GRANT ALL ON webcams TO mesonet, ldm;
